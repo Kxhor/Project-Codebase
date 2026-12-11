@@ -1,0 +1,22 @@
+# NovaTech Internal Knowledge Base
+
+## Company Overview
+NovaTech Robotics was founded in 2021 in Bengaluru, India by Dr. Ananya Rao and Karthik Menon. The company builds autonomous warehouse inspection robots and edge-AI software for logistics teams. NovaTech operates out of its main engineering office in Indiranagar, Bengaluru, and currently employs 65 engineers, researchers, and operations staff.
+
+## Flagship Product: Atlas-2 Inspection Robot
+Atlas-2 is NovaTech's flagship autonomous mobile robot released in March 2025. It weighs 18 kilograms, has a top speed of 1.8 meters per second, and runs for up to 10 hours on a single lithium-iron-phosphate (LiFePO4) battery charge. Full recharging takes 90 minutes using the NovaDock fast charger. Atlas-2 uses dual 2D LiDAR sensors, a depth camera, and an onboard thermal camera to detect pallet misalignment, overheating equipment, and aisle obstructions.
+
+## Pricing and Support Plans
+NovaTech offers two subscription tiers for enterprise warehouse customers:
+- Standard Fleet Plan: $450 per robot per month, which includes preventive maintenance, monthly software updates, and business-hours remote support (Monday to Friday, 9:00 AM to 6:00 PM IST).
+- Enterprise 24/7 Plan: $750 per robot per month, which adds 24/7 phone and chat support, a guaranteed 4-hour hardware replacement SLA, and custom telemetry integrations.
+Customers can request a 14-day on-site pilot before signing an annual contract.
+
+## Warranty and Return Policy
+Every Atlas-2 unit includes a 2-year limited hardware warranty covering manufacturing defects, motor failures, and sensor calibration faults. Battery packs are covered for 1 year or 1,000 charge cycles, whichever comes first. Physical damage caused by collisions with forklifts or unauthorized modifications is excluded from warranty coverage. Hardware returns for unused units are accepted within 30 days of delivery with a 10% restocking fee.
+
+## Security and Local Data Handling
+Atlas-2 processes camera and LiDAR streams locally on its onboard Jetson Orin NX module. Raw video footage never leaves the customer's warehouse network by default. Only anonymized health metrics and incident alerts are synced to the customer's local dashboard server over TLS 1.3.
+
+## Technical Support Contact
+For technical support, customers should email support@novatech-robotics.example or call the support desk at +91-80-5550-0192. Urgent safety incidents can be reported using the emergency hotline +91-80-5550-0911, which is monitored around the clock.

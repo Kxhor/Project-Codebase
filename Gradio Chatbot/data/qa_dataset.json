@@ -1,0 +1,74 @@
+[
+  {
+    "question": "What is the capital of India?",
+    "answer": "The capital of India is New Delhi."
+  },
+  {
+    "question": "Who developed the Python programming language?",
+    "answer": "Python was created by Guido van Rossum and first released in 1991."
+  },
+  {
+    "question": "What is Natural Language Processing?",
+    "answer": "Natural Language Processing (NLP) is a field of artificial intelligence that enables computers to understand, interpret, and generate human language."
+  },
+  {
+    "question": "What are sentence embeddings?",
+    "answer": "Sentence embeddings are dense numerical vector representations of sentences that capture their semantic meaning so similar sentences lie close together in vector space."
+  },
+  {
+    "question": "How does cosine similarity work?",
+    "answer": "Cosine similarity measures the cosine of the angle between two vectors, producing a score from -1 to 1 where values closer to 1 indicate higher semantic similarity."
+  },
+  {
+    "question": "What is Gradio used for?",
+    "answer": "Gradio is an open-source Python library for quickly building interactive web interfaces for machine learning models and Python functions."
+  },
+  {
+    "question": "What is Sentence Transformers?",
+    "answer": "Sentence Transformers is a Python framework built on PyTorch and Hugging Face Transformers for computing dense vector embeddings for sentences, paragraphs, and images."
+  },
+  {
+    "question": "What is machine learning?",
+    "answer": "Machine learning is a subset of artificial intelligence in which algorithms learn patterns from data to make predictions or decisions without being explicitly programmed for every rule."
+  },
+  {
+    "question": "What is the difference between supervised and unsupervised learning?",
+    "answer": "Supervised learning trains models on labeled input-output pairs, whereas unsupervised learning discovers hidden patterns or groupings in unlabeled data."
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "answer": "Mars is known as the Red Planet because of the iron oxide (rust) on its surface."
+  },
+  {
+    "question": "What is the largest ocean on Earth?",
+    "answer": "The Pacific Ocean is the largest and deepest ocean on Earth."
+  },
+  {
+    "question": "How many continents are there on Earth?",
+    "answer": "There are seven continents on Earth: Africa, Antarctica, Asia, Europe, North America, Oceania (Australia), and South America."
+  },
+  {
+    "question": "What is photosynthesis?",
+    "answer": "Photosynthesis is the biological process by which green plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen."
+  },
+  {
+    "question": "What does HTTP stand for?",
+    "answer": "HTTP stands for Hypertext Transfer Protocol, the foundational protocol used for transferring data over the World Wide Web."
+  },
+  {
+    "question": "What is a neural network?",
+    "answer": "A neural network is a machine learning model inspired by the human brain, consisting of interconnected layers of nodes (neurons) that transform input data to learn complex patterns."
+  },
+  {
+    "question": "What is the boiling point of water?",
+    "answer": "At standard atmospheric pressure (1 atm), pure water boils at 100 degrees Celsius (212 degrees Fahrenheit)."
+  },
+  {
+    "question": "Who wrote Romeo and Juliet?",
+    "answer": "William Shakespeare wrote the tragedy Romeo and Juliet."
+  },
+  {
+    "question": "How can I add or edit questions in this chatbot?",
+    "answer": "Open data/qa_dataset.json in any text editor, add or update question-and-answer objects, save the file, and restart the application."
+  }
+]

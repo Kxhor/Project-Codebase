@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What are the working hours?",
+    "answer": "Standard working hours are Monday through Friday, from 9:00 AM to 5:00 PM."
+  },
+  {
+    "question": "Do you provide service on weekends?",
+    "answer": "The office is closed on Saturdays and Sundays, as well as on public holidays."
+  },
+  {
+    "question": "How can I contact customer support?",
+    "answer": "You can reach customer support by sending an email to the support desk or calling the main helpline during working hours."
+  },
+  {
+    "question": "How do I reset my password?",
+    "answer": "Select the 'Forgot Password' link on the sign-in screen and follow the instructions sent to your registered email address."
+  },
+  {
+    "question": "Where are you located?",
+    "answer": "You can find the current office address and directions on the Contact page of our website."
+  },
+  {
+    "question": "How can I schedule an appointment?",
+    "answer": "Appointments can be scheduled online through the booking portal or by contacting the front desk directly."
+  },
+  {
+    "question": "What payment methods are accepted?",
+    "answer": "We accept major credit cards, debit cards, and standard bank transfers."
+  },
+  {
+    "question": "What is the refund policy?",
+    "answer": "Refund requests can be submitted within 30 days of purchase, provided you include your order receipt or reference number."
+  },
+  {
+    "question": "How long does delivery take?",
+    "answer": "Standard delivery typically takes 3 to 5 business days after the order has been confirmed."
+  },
+  {
+    "question": "How can I update my account details?",
+    "answer": "Sign in to your account, open the Profile or Account Settings section, make your changes, and save them."
+  }
+]

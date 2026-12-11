@@ -1,0 +1,5 @@
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+gradio>=4.44.0
+requests>=2.31.0
+numpy>=1.26.0

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model files downloaded at runtime (optional cache)
+models/*.task
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
