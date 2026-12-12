@@ -1,22 +1,31 @@
-# AI & Machine Learning Project Codebase
+# AI & Machine Learning Projects
 
-A curated collection of five independent, end-to-end AI and Machine Learning applications spanning **Computer Vision**, **Natural Language Processing (NLP)**, **Semantic Search**, and **Local Retrieval-Augmented Generation (RAG)**.
+This repository contains nine independent Python AI and Machine Learning projects covering computer vision, semantic search, local Retrieval-Augmented Generation (RAG), LangChain SQL agents, Model Context Protocol (MCP) integrations, and CrewAI multi-agent orchestration.
 
-Each project is self-contained inside its own directory with dedicated source code, dependencies (`requirements.txt`), datasets/knowledge files, tests (where applicable), and a detailed project-specific `README.md`.
+Each project lives in its own directory with dedicated source code, `requirements.txt`, tests, and project-specific documentation. All local LLM projects run through Ollama with no external API keys required.
 
----
+## Projects
 
-## Projects Overview
-
-| # | Project | Domain | Key Technologies | Documentation |
+| # | Project | Purpose | Main Technologies | Directory |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | [YOLO Object Detection](./YOLO%20Object%20Detection/) | Computer Vision | Python, YOLOv8 (`ultralytics`), OpenCV | [README](./YOLO%20Object%20Detection/README.md) |
-| 2 | [Hand Tracking](./Hand%20Tracking/) | Computer Vision | Python, MediaPipe (`HandLandmarker`), OpenCV, NumPy, Pillow | [README](./Hand%20Tracking/README.md) |
-| 3 | [Sentence Transformers Chatbot](./Sentence%20Transformers%20Chatbot/) | NLP / Semantic Q&A | Python, Sentence Transformers (`all-MiniLM-L6-v2`), Cosine Similarity | [README](./Sentence%20Transformers%20Chatbot/README.md) |
-| 4 | [Gradio Chatbot](./Gradio%20Chatbot/) | NLP / Web UI | Python, Gradio, Sentence Transformers (`all-MiniLM-L6-v2`), Cosine Similarity | [README](./Gradio%20Chatbot/README.md) |
-| 5 | [RAG Chatbot](./RAG%20Chatbot/) | Generative AI / Local RAG | Python, Ollama, Gemma 3, FAISS, Sentence Transformers, Gradio | [README](./RAG%20Chatbot/README.md) |
+| 1 | YOLO Object Detection | Real-time detection of five COCO object classes (Person, Laptop, Bottle, Keyboard, Remote) from webcam or mobile streams | Python, YOLOv8 (`ultralytics`), OpenCV | [YOLO Object Detection](./YOLO%20Object%20Detection/) |
+| 2 | Hand Tracking | Real-time 21-point hand landmark tracking, finger counting, and stabilized 5-gesture recognition from cameras or screen capture | Python, MediaPipe (`HandLandmarker`), OpenCV, NumPy, Pillow | [Hand Tracking](./Hand%20Tracking/) |
+| 3 | Sentence Transformers Chatbot | Terminal semantic Q&A chatbot matching paraphrased questions to an editable JSON dataset via cosine similarity | Python, Sentence Transformers (`all-MiniLM-L6-v2`) | [Sentence Transformers Chatbot](./Sentence%20Transformers%20Chatbot/) |
+| 4 | Gradio Chatbot | Browser Q&A chatbot with calibrated question and Q&A alignment thresholds to reject unrelated queries | Python, Gradio, Sentence Transformers (`all-MiniLM-L6-v2`) | [Gradio Chatbot](./Gradio%20Chatbot/) |
+| 5 | RAG Chatbot | Local RAG chatbot indexing a text knowledge base in FAISS and answering questions with Gemma 3 via Ollama | Python, Ollama (`gemma3`), FAISS, Sentence Transformers, Gradio | [RAG Chatbot](./RAG%20Chatbot/) |
+| 6 | LangChain AI Agent | Terminal LangChain SQL agent querying MovieLens 25M through seven read-only SQLite tools | Python, LangChain, Ollama (`qwen2.5:1.5b`), SQLite | [LangChain AI Agent](./LangChain%20AI%20Agent/) |
+| 7 | MCP Database Integration | FastMCP server connected to a LangChain agent via `MultiServerMCPClient` with schema-aware retries and Streamlit tool trace | Python, FastMCP, LangChain, `MultiServerMCPClient`, Ollama (`qwen2.5:1.5b`), Streamlit | [MCP Database Integration](./MCP%20Database%20Integration/) |
+| 8 | MCP Streamlit AI Agent | Multi-session Streamlit chatbot over FastMCP and LangChain with per-session chat isolation and strict output grounding | Python, FastMCP, LangChain, `MultiServerMCPClient`, Streamlit, Ollama (`qwen2.5:1.5b`) | [MCP Streamlit AI Agent](./MCP%20Streamlit%20AI%20Agent/) |
+| 9 | CrewAI Multi-Agent Orchestration | Two-agent sequential CrewAI pipeline pairing a MovieLens Data Lens Agent with a Result Verification Agent | Python 3.12, CrewAI, LiteLLM, Ollama (`qwen2.5:1.5b`), SQLite | [CrewAI Multi-Agent Orchestration](./CrewAI%20Multi-Agent%20Orchestration/) |
 
----
+### How Projects 6–9 Differ
+
+Projects 6 through 9 all query the same shared read-only MovieLens 25M SQLite database using local Ollama (`qwen2.5:1.5b`), but each uses a distinct agent architecture:
+
+- **Project 6 ([LangChain AI Agent](./LangChain%20AI%20Agent/))**: Direct LangChain SQL agent in the terminal with seven local SQLite tools and SQL safety validation.
+- **Project 7 ([MCP Database Integration](./MCP%20Database%20Integration/))**: Decouples database access behind a FastMCP stdio server discovered dynamically by LangChain via `MultiServerMCPClient`, with schema-guided retry for failed tool calls, compound-query handling, and cross-tool contamination checks.
+- **Project 8 ([MCP Streamlit AI Agent](./MCP%20Streamlit%20AI%20Agent/))**: Multi-user Streamlit chat application built on FastMCP and `MultiServerMCPClient` with independent per-browser-tab session state (`session_store.py`), session-scoped conversation clearing, and strict multi-turn output grounding.
+- **Project 9 ([CrewAI Multi-Agent Orchestration](./CrewAI%20Multi-Agent%20Orchestration/))**: CrewAI `Process.sequential` multi-agent workflow where the MovieLens Data Lens Agent runs the initial query and the Result Verification Agent independently re-queries SQLite to confirm the final answer.
 
 ## Repository Structure
 
@@ -24,6 +33,9 @@ Each project is self-contained inside its own directory with dedicated source co
 Project-Codebase/
 ├── README.md
 ├── .gitignore
+├── shared_data/
+│   ├── README.md
+│   └── setup_movielens_db.py
 ├── YOLO Object Detection/
 │   ├── detect.py
 │   ├── requirements.txt
@@ -57,181 +69,128 @@ Project-Codebase/
 │   │   └── qa_dataset.json
 │   └── tests/
 │       └── test_chatbot.py
-└── RAG Chatbot/
-    ├── app.py
-    ├── rag_pipeline.py
-    ├── knowledge.txt
-    ├── test_rag.py
+├── RAG Chatbot/
+│   ├── app.py
+│   ├── rag_pipeline.py
+│   ├── knowledge.txt
+│   ├── test_rag.py
+│   ├── requirements.txt
+│   └── README.md
+├── LangChain AI Agent/
+│   ├── main.py
+│   ├── agent.py
+│   ├── db_tools.py
+│   ├── setup_database.py
+│   ├── test_agent.py
+│   ├── requirements.txt
+│   └── README.md
+├── MCP Database Integration/
+│   ├── app.py
+│   ├── agent.py
+│   ├── mcp_server.py
+│   ├── db.py
+│   ├── config.py
+│   ├── pytest.ini
+│   ├── requirements.txt
+│   ├── README.md
+│   └── tests/
+│       ├── conftest.py
+│       ├── test_mcp_tools.py
+│       ├── test_mcp_integration.py
+│       └── test_agent_and_streamlit.py
+├── MCP Streamlit AI Agent/
+│   ├── app.py
+│   ├── agent.py
+│   ├── mcp_server.py
+│   ├── database.py
+│   ├── session_store.py
+│   ├── ollama_utils.py
+│   ├── config.py
+│   ├── pytest.ini
+│   ├── requirements.txt
+│   ├── README.md
+│   └── tests/
+│       ├── test_database.py
+│       ├── test_mcp_server.py
+│       ├── test_agent_grounding.py
+│       ├── test_session_isolation.py
+│       └── test_agent_e2e.py
+└── CrewAI Multi-Agent Orchestration/
+    ├── main.py
+    ├── crew_workflow.py
+    ├── tools.py
+    ├── database.py
+    ├── config.py
+    ├── test_database.py
     ├── requirements.txt
     └── README.md
 ```
 
-> **Note:** Virtual environments (`.venv/`), caches (`__pycache__/`, `.gradio/`, `.pytest_cache/`), and downloadable model weights (`yolov8n.pt`, `hand_landmarker.task`, Hugging Face embeddings) are excluded from Git via `.gitignore` and automatically downloaded on first run.
+Virtual environments (`.venv/`), caches, downloaded model weights (`yolov8n.pt`, `hand_landmarker.task`, Hugging Face caches), and generated MovieLens data files (`shared_data/movielens.db`, `shared_data/ml-25m.zip`, `shared_data/ml-25m/`) are excluded from Git via `.gitignore`.
 
----
+## Shared MovieLens 25M Database
 
-## Project Descriptions, Setup & Execution
+Projects 6, 7, 8, and 9 share one local SQLite database at `shared_data/movielens.db` (read-only access via `?mode=ro` and `PRAGMA query_only = ON`). Build it once from the repository root using standard-library Python:
 
-Each project manages its own isolated Python virtual environment and dependencies. Clone this repository first:
+```bash
+python shared_data/setup_movielens_db.py
+```
+
+This downloads the official GroupLens MovieLens 25M archive, imports `movies` (`62,423` rows) and `ratings` (`25,000,095` rows), creates analytical indexes, and removes the temporary archive unless `--keep-zip` is passed. See [shared_data/README.md](./shared_data/README.md) for schema details and options.
+
+## Platform Prerequisites
+
+- **Isolated Virtual Environments**: Keep a separate `.venv` inside each project directory so dependency pins do not conflict.
+- **Ollama Models**: Projects 5–9 require [Ollama](https://ollama.com/download) running locally (`ollama serve`):
+  - Project 5 (RAG Chatbot): `ollama pull gemma3`
+  - Projects 6–9 (MovieLens Agents): `ollama pull qwen2.5:1.5b`
+- **Python 3.12 for CrewAI (Project 9)**: CrewAI requires Python 3.10–3.13 (`<3.14`). Create its environment with Python 3.12 (for example, `py -3.12 -m venv .venv` on Windows or `python3.12 -m venv .venv` on macOS/Linux).
+- **WSL2 for RAG Chatbot (Project 5 on Windows)**: On Windows machines with Windows Application Control (Smart App Control) enabled, unsigned native Python extensions such as `faiss-cpu` or `regex` may be blocked. Project 5 is verified in WSL2 (Ubuntu/Linux) using a Linux virtual environment connected to Ollama.
+
+## Installation and Execution
+
+Clone the repository first:
 
 ```bash
 git clone https://github.com/Kxhor/Project-Codebase.git
 cd Project-Codebase
 ```
 
----
-
-### 1. [YOLO Object Detection](./YOLO%20Object%20Detection/)
-
-Real-time object detection using **YOLOv8** (`yolov8n.pt`) and **OpenCV** connected to a mobile camera stream (HTTP/MJPEG/RTSP) or virtual webcam. Filters detections to five everyday categories (**Person**, **Laptop**, **Bottle**, **Keyboard**, **Remote**) and overlays live bounding boxes, class labels, and confidence scores.
-
-- **Technologies:** Python, Ultralytics YOLOv8, OpenCV
-- **Documentation:** [YOLO Object Detection/README.md](./YOLO%20Object%20Detection/README.md)
-
-**Installation & Execution:**
+Each project follows the same isolated setup pattern (adjusting Python version or WSL2 where noted above):
 
 ```powershell
-cd "YOLO Object Detection"
+cd "<Project Directory>"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-# Run with a webcam / virtual camera index (e.g., 0 or 1)
-python detect.py --source 0
-
-# Or run with a mobile Wi-Fi IP camera stream
-python detect.py --source http://192.168.1.25:8080/video
+python -m pip install -r requirements.txt
 ```
 
----
+### Quick Run Reference
 
-### 2. [Hand Tracking](./Hand%20Tracking/)
+| # | Project | Execution Command (inside project directory) | Documentation |
+| :-: | :--- | :--- | :--- |
+| 1 | YOLO Object Detection | `python detect.py --source 0` | [README](./YOLO%20Object%20Detection/README.md) |
+| 2 | Hand Tracking | `python main.py --source 0` | [README](./Hand%20Tracking/README.md) |
+| 3 | Sentence Transformers Chatbot | `python chatbot.py` | [README](./Sentence%20Transformers%20Chatbot/README.md) |
+| 4 | Gradio Chatbot | `python app.py` | [README](./Gradio%20Chatbot/README.md) |
+| 5 | RAG Chatbot | `python app.py` *(WSL2 on Windows with Application Control)* | [README](./RAG%20Chatbot/README.md) |
+| 6 | LangChain AI Agent | `python main.py` | [README](./LangChain%20AI%20Agent/README.md) |
+| 7 | MCP Database Integration | `python -m streamlit run app.py` | [README](./MCP%20Database%20Integration/README.md) |
+| 8 | MCP Streamlit AI Agent | `python -m streamlit run app.py` | [README](./MCP%20Streamlit%20AI%20Agent/README.md) |
+| 9 | CrewAI Multi-Agent Orchestration | `python main.py` *(Python 3.12 `.venv`)* | [README](./CrewAI%20Multi-Agent%20Orchestration/README.md) |
 
-Real-time 21-point hand landmark tracking, rotation- and handedness-invariant finger counting, and stabilized 5-gesture recognition (**Closed Fist → Stop**, **Thumbs Up → Good**, **Peace → Welcome**, **Three Fingers → Nice**, **Open Palm → Hello**) built with **MediaPipe Tasks API** and **OpenCV**. Supports virtual cameras, Wi-Fi IP/RTSP streams, and screen-cast region capture.
+## Testing
 
-- **Technologies:** Python, MediaPipe (`HandLandmarker`), OpenCV, NumPy, Pillow, Pytest
-- **Documentation:** [Hand Tracking/README.md](./Hand%20Tracking/README.md)
+Run each project's test suite inside its own virtual environment:
 
-**Installation & Execution:**
-
-```powershell
-cd "Hand Tracking"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-# List available cameras
-python main.py --list-cameras
-
-# Run with default camera (index 0) or mobile stream
-python main.py --source 0
-```
-
-**Tests:**
-
-```powershell
-pip install pytest
-python -m pytest -v
-```
-
----
-
-### 3. [Sentence Transformers Chatbot](./Sentence%20Transformers%20Chatbot/)
-
-A lightweight terminal-based semantic Question Answering chatbot that encodes stored Q&A pairs from `qa_data.json` with `all-MiniLM-L6-v2` and retrieves the closest answer to paraphrased user queries using **Cosine Similarity**.
-
-- **Technologies:** Python, Sentence Transformers (`all-MiniLM-L6-v2`), PyTorch/Cosine Similarity
-- **Documentation:** [Sentence Transformers Chatbot/README.md](./Sentence%20Transformers%20Chatbot/README.md)
-
-**Installation & Execution:**
-
-```powershell
-cd "Sentence Transformers Chatbot"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-python chatbot.py
-```
-
-**Tests:**
-
-```powershell
-python -m unittest test_chatbot.py -v
-```
-
----
-
-### 4. [Gradio Chatbot](./Gradio%20Chatbot/)
-
-An interactive browser-based Q&A chatbot combining **Sentence Transformers** (`all-MiniLM-L6-v2`) and cosine similarity retrieval over `data/qa_dataset.json` with a **Gradio** conversational web interface.
-
-- **Technologies:** Python, Gradio, Sentence Transformers (`all-MiniLM-L6-v2`), Cosine Similarity
-- **Documentation:** [Gradio Chatbot/README.md](./Gradio%20Chatbot/README.md)
-
-**Installation & Execution:**
-
-```powershell
-cd "Gradio Chatbot"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-python app.py
-```
-
-Open the local URL printed by Gradio (default: `http://127.0.0.1:7860`).
-
-**Tests:**
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
----
-
-### 5. [RAG Chatbot](./RAG%20Chatbot/)
-
-A fully local **Retrieval-Augmented Generation (RAG)** chatbot with zero external API keys. It chunks `knowledge.txt`, embeds chunks using `sentence-transformers/all-MiniLM-L6-v2`, indexes them in a **FAISS** (`IndexFlatIP`) vector store for semantic retrieval, and generates grounded answers using **Gemma 3** served locally via **Ollama** inside a **Gradio** web UI.
-
-- **Technologies:** Python, Ollama, Gemma 3, FAISS (`faiss-cpu`), Sentence Transformers, Gradio, NumPy, Requests
-- **Documentation:** [RAG Chatbot/README.md](./RAG%20Chatbot/README.md)
-
-**Prerequisites:**
-
-Install [Ollama](https://ollama.com/download), start the Ollama service (`ollama serve`), and pull Gemma 3:
-
-```bash
-ollama pull gemma3
-```
-
-**Installation & Execution:**
-
-```powershell
-cd "RAG Chatbot"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-python app.py
-```
-
-Open the local URL printed by Gradio (default: `http://127.0.0.1:7860`).
-
-**Tests:**
-
-```powershell
-python test_rag.py
-```
-
----
-
-## Testing Summary
-
-| Project | Test Command |
-| :--- | :--- |
-| **Hand Tracking** | `cd "Hand Tracking" && python -m pytest -v` |
-| **Sentence Transformers Chatbot** | `cd "Sentence Transformers Chatbot" && python -m unittest test_chatbot.py -v` |
-| **Gradio Chatbot** | `cd "Gradio Chatbot" && python -m unittest discover -s tests -v` |
-| **RAG Chatbot** | `cd "RAG Chatbot" && python test_rag.py` |
-| **YOLO Object Detection** | Live camera verification via `python detect.py --source <camera_or_url>` |
+| # | Project | Test Command (inside project directory) |
+| :-: | :--- | :--- |
+| 1 | YOLO Object Detection | `python -m py_compile detect.py` and `python detect.py --help` (plus live camera run) |
+| 2 | Hand Tracking | `python -m pytest -v` |
+| 3 | Sentence Transformers Chatbot | `python -m unittest test_chatbot.py -v` |
+| 4 | Gradio Chatbot | `python -m unittest discover -s tests -v` |
+| 5 | RAG Chatbot | `python test_rag.py` *(in WSL2 Linux environment on Windows with Application Control)* |
+| 6 | LangChain AI Agent | `python -m pytest test_agent.py -v` |
+| 7 | MCP Database Integration | `python -m pytest -v` |
+| 8 | MCP Streamlit AI Agent | `python -m pytest -v` |
+| 9 | CrewAI Multi-Agent Orchestration | `python -m pytest -v` |

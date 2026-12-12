@@ -39,13 +39,6 @@ PINKY_PIP = 18
 PINKY_DIP = 19
 PINKY_TIP = 20
 
-NON_THUMB_FINGERS = (
-    ("index", INDEX_MCP, INDEX_PIP, INDEX_DIP, INDEX_TIP),
-    ("middle", MIDDLE_MCP, MIDDLE_PIP, MIDDLE_DIP, MIDDLE_TIP),
-    ("ring", RING_MCP, RING_PIP, RING_DIP, RING_TIP),
-    ("pinky", PINKY_MCP, PINKY_PIP, PINKY_DIP, PINKY_TIP),
-)
-
 GESTURE_MAPPING: dict[tuple[int, int, int, int, int], str] = {
     (0, 0, 0, 0, 0): "Stop",
     (1, 0, 0, 0, 0): "Good",
@@ -340,7 +333,6 @@ class GestureStabilizer:
                 fingers=self._stable_fingers,
             )
 
-        # Hand is visible
         self._missing_frames = 0
         self._has_hand = True
         self._stable_fingers = raw_result.fingers

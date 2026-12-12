@@ -125,7 +125,6 @@ class SemanticChatbot:
             normalize_embeddings=True,
         )
 
-        # Compute cosine similarity between the user's question and every stored question.
         similarity_scores = util.cos_sim(query_embedding, self.question_embeddings)[0]
         best_index = int(torch.argmax(similarity_scores).item())
         best_score = float(similarity_scores[best_index].item())

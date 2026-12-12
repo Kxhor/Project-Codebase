@@ -1,156 +1,107 @@
-# Local RAG Chatbot Using Ollama, Gemma 3 and FAISS
+# RAG Chatbot
 
-A fully local Retrieval-Augmented Generation (RAG) chatbot that answers questions from a local text knowledge file using semantic similarity search and the open-source **Gemma 3** model running locally through **Ollama**—with zero external API keys required.
+A local Retrieval-Augmented Generation (RAG) chatbot that answers questions from a plain-text knowledge file (`knowledge.txt`) using Sentence Transformers (`all-MiniLM-L6-v2`), FAISS (`IndexFlatIP`), and Gemma 3 served locally through Ollama inside a Gradio web interface. No external API keys are required.
 
-## Workflow
+## Technologies Used
+
+- Python 3.10+
+- Ollama and Gemma 3 (`gemma3`)
+- FAISS (`faiss-cpu`)
+- Sentence Transformers (`sentence-transformers/all-MiniLM-L6-v2`)
+- Gradio
+- NumPy, Requests
+
+## Project Structure
 
 ```text
-Knowledge File (knowledge.txt)
-  -> Text Chunking
-  -> all-MiniLM Embeddings (sentence-transformers/all-MiniLM-L6-v2)
-  -> FAISS Vector Storage (cosine similarity via IndexFlatIP)
-  -> Similarity Search & Relevant Context Retrieval
-  -> Gemma 3 through Ollama (local HTTP API)
-  -> Generated Context-Based Answer in Gradio Chatbot UI
+RAG Chatbot/
+├── app.py              # Gradio ChatInterface and Ollama preflight startup checks
+├── rag_pipeline.py     # Document loading, chunking, embeddings, FAISS index, and Ollama chat
+├── knowledge.txt       # Editable local knowledge base
+├── test_rag.py         # Verification suite (chunking, FAISS search, mocked & live Ollama)
+├── requirements.txt    # Python dependencies
+└── README.md           # Project documentation
 ```
-
-## Project Files
-
-- `knowledge.txt` — Editable local knowledge file with sample content so the chatbot works immediately.
-- `rag_pipeline.py` — Document loading, text chunking, `all-MiniLM` embedding generation, FAISS indexing/retrieval, Ollama/Gemma 3 health checks, and grounded answer generation.
-- `app.py` — Interactive Gradio chatbot interface.
-- `test_rag.py` — End-to-end verification tests for document loading, chunking, embeddings, FAISS search, model inference, and Gradio integration.
-- `requirements.txt` — Python dependencies.
-
----
 
 ## Prerequisites
 
-- **Python 3.10+** (recommended: Python 3.10–3.12 or any Python version supported by `faiss-cpu` and PyTorch wheels)
-- **Ollama** installed locally to serve **Gemma 3**
-
----
-
-## Step 1: Install Ollama and Download Gemma 3
-
-### 1.1 Install Ollama
-
-- **Windows (PowerShell):**
-  ```powershell
-  winget install Ollama.Ollama
-  ```
-  Or download the installer from https://ollama.com/download.
-
-- **macOS:**
-  ```bash
-  brew install ollama
-  ```
-
-- **Linux:**
-  ```bash
-  curl -fsSL https://ollama.com/install.sh | sh
-  ```
-
-### 1.2 Start Ollama
-
-On Windows/macOS, launching the Ollama application starts the local server automatically on `http://localhost:11434`. You can also start it explicitly in a terminal:
+- Python 3.10+ (Python 3.10–3.12 recommended for prebuilt `faiss-cpu` wheels)
+- [Ollama](https://ollama.com/download) installed and running locally with Gemma 3 pulled:
 
 ```bash
 ollama serve
-```
-
-### 1.3 Download the Gemma 3 Model
-
-Pull the default Gemma 3 model (4B parameter variant, recommended for most laptops/desktops):
-
-```bash
 ollama pull gemma3
-```
-
-*(Optional smaller/larger variants if you prefer: `ollama pull gemma3:1b` for low-RAM machines, or `ollama pull gemma3:12b` for higher-VRAM machines.)*
-
-### 1.4 Verify Ollama and Gemma 3
-
-```bash
 ollama list
 ```
 
-Confirm that `gemma3:latest` (or your chosen `gemma3:*` tag) appears in the output. You can also test it directly:
+### Windows / WSL2 Environment Note
+
+On Windows machines with Windows Application Control (Smart App Control) enabled, unsigned native Python C-extension wheels such as `faiss-cpu` or `regex` may fail to import with `ImportError: DLL load failed ... An Application Control policy has blocked this file`. Because of this OS-level restriction on this development machine, this project is verified and run inside **WSL2 (Ubuntu/Linux)** while connecting to Ollama (`http://localhost:11434` or the host Ollama URL via `OLLAMA_BASE_URL`).
+
+## Installation
+
+### Linux / WSL2 (Verified Path on Windows with Application Control)
+
+From the repository root inside WSL2:
 
 ```bash
-ollama run gemma3 "Hello"
+cd "RAG Chatbot"
+python3 -m venv .venv_wsl
+source .venv_wsl/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
----
+### Native Windows / macOS
 
-## Step 2: Set Up the Python Environment
-
-Open a terminal inside the project directory and create a virtual environment:
-
-### Windows (PowerShell)
+From the repository root:
 
 ```powershell
+cd "RAG Chatbot"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### macOS / Linux
+## Execution
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-> **Note:** On the very first run, `sentence-transformers` downloads the `sentence-transformers/all-MiniLM-L6-v2` weights (~90 MB) into your local Hugging Face cache. After that, embeddings run completely offline.
-
----
-
-## Step 3: Run the Chatbot
-
-Make sure Ollama is running, then launch the Gradio interface:
+Make sure Ollama is running with `gemma3` installed, then start the Gradio app:
 
 ```bash
 python app.py
 ```
 
-Open the local URL printed in the terminal (default: `http://127.0.0.1:7860`) in your browser and ask questions about the contents of `knowledge.txt`.
+Open `http://127.0.0.1:7860` in a browser.
 
 ### Optional Environment Variables
 
 | Variable | Default | Description |
-| --- | --- | --- |
-| `OLLAMA_MODEL` | `gemma3` | Ollama model tag to use (e.g., `gemma3`, `gemma3:1b`, `gemma3:4b`) |
+| :--- | :--- | :--- |
+| `OLLAMA_MODEL` | `gemma3` | Ollama model tag (for example, `gemma3`, `gemma3:1b`, `gemma3:4b`) |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Local Ollama server URL |
 | `KNOWLEDGE_FILE` | `knowledge.txt` | Path to the local knowledge text file |
-| `GRADIO_SERVER_PORT` | `7860` | Port for the Gradio web interface |
+| `GRADIO_SERVER_NAME` | `127.0.0.1` | Host address for Gradio |
+| `GRADIO_SERVER_PORT` | `7860` | Port for Gradio |
 
----
+To use custom documents, replace or edit `knowledge.txt` and restart `python app.py` so the FAISS index is rebuilt.
 
-## Customizing the Knowledge Base
+## Expected Output
 
-1. Open `knowledge.txt` in any text editor.
-2. Replace or edit the text with your own plain-text knowledge.
-3. Restart `python app.py` so the chunks and FAISS index are rebuilt from the updated file.
+- In-scope questions about `knowledge.txt` (for example, Atlas-2 battery runtime, NovaTech Robotics pricing plans, or warranty exclusions) retrieve the top matching chunks from FAISS and return a grounded answer generated by Gemma 3.
+- Out-of-scope questions with no matching context (below the `0.20` cosine similarity threshold or unsupported by the retrieved chunks) return a clear fallback stating the information is not available in the knowledge file.
 
----
+## Testing
 
-## Step 4: Run Tests
-
-Run the verification test suite to test document loading, chunking, `all-MiniLM` embeddings, FAISS similarity search, prompt grounding, Gradio interface construction, and live Ollama/Gemma 3 inference (when Ollama is running with `gemma3`):
+Run the verification test suite (in WSL2 on Windows machines with Application Control):
 
 ```bash
 python test_rag.py
 ```
 
----
+When Ollama is running with `gemma3`, `test_07_live_ollama_gemma3_inference` also runs live in-scope and out-of-scope inference checks (set `REQUIRE_LIVE_OLLAMA=1` to fail instead of skipping if Ollama is unreachable).
 
 ## Troubleshooting
 
-- **Cannot reach Ollama at `http://localhost:11434`**: Start the Ollama app or run `ollama serve` in a separate terminal.
-- **Model `'gemma3'` is not installed**: Run `ollama pull gemma3` and confirm with `ollama list`.
-- **Windows `ImportError: DLL load failed ... An Application Control policy has blocked this file`**: Windows Smart App Control / Application Control can block newly downloaded unsigned Python C-extension wheels (such as `faiss-cpu` or `regex`). Allow the Python environment / wheels under your organization's or Windows security policy, or run inside an approved environment (such as WSL2 / Linux or a machine where those wheels are permitted).
-- **Out-of-scope questions**: The model is instructed to answer strictly from the retrieved `knowledge.txt` context and explicitly state when the answer is not available in the knowledge file.
+- **Windows `ImportError: DLL load failed` (Application Control):** Run inside WSL2 (Linux) using a Linux virtual environment rather than a Windows `.venv`.
+- **Cannot reach Ollama from WSL2:** Ensure Ollama is running and reachable at `OLLAMA_BASE_URL` (on WSL2 mirrored networking `http://localhost:11434` works directly; otherwise set `OLLAMA_BASE_URL` to the Windows host IP).
+- **Model `'gemma3'` is not installed:** Run `ollama pull gemma3` and verify with `ollama list`.

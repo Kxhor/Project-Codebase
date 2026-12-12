@@ -1,11 +1,12 @@
 # Virtual environments
 .venv/
+.venv*/
 venv/
 env/
 ENV/
 .virtualenv/
 
-# Python bytecode & caches
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,14 +23,16 @@ build/
 .coverage
 htmlcov/
 
-# Gradio & ML caches
+# Gradio and Hugging Face caches
 .gradio/
 gradio_cached_examples/
 flagged/
 .cache/
 .huggingface/
+.hf_cache/
+hf_cache/
 
-# Model weights & downloaded artifacts (auto-downloaded at runtime)
+# Model weights and downloaded artifacts
 *.pt
 *.pth
 *.onnx
@@ -41,7 +44,21 @@ flagged/
 *.h5
 models/*.task
 
-# Environment variables & credentials
+# Shared MovieLens SQLite database and raw dataset archives
+shared_data/movielens.db
+shared_data/ml-25m.zip
+shared_data/ml-25m/
+shared_data/*.zip
+shared_data/*.csv
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.db.tmp
+*.sqlite
+*.sqlite3
+
+# Environment variables, credentials, and private keys
 .env
 .env.*
 !.env.example
@@ -51,17 +68,19 @@ models/*.task
 *.pfx
 credentials.json
 secrets.json
+.streamlit/secrets.toml
 
-# Logs & temporary files
+# Logs and temporary files
 *.log
 *.tmp
 *.temp
+*.part
 *.bak
 *.swp
 *.swo
 *~
 
-# OS & IDE files
+# OS and IDE files
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -14,7 +14,6 @@ from app import build_demo, make_chat_handler
 from rag_pipeline import (
     DEFAULT_KNOWLEDGE_FILE,
     LocalRAGPipeline,
-    RetrievedChunk,
     SYSTEM_PROMPT,
     build_rag_prompt,
     check_ollama_status,

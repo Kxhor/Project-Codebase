@@ -1,86 +1,74 @@
-# Interactive Chatbot Using Gradio and Sentence Transformers
+# Gradio Chatbot
 
-An interactive web-based Q&A chatbot built with **Python**, **Sentence Transformers**, **Cosine Similarity**, and **Gradio**. It accepts natural-language user questions, converts them into dense semantic embeddings, computes cosine similarity against precomputed embeddings of stored questions, and returns the most relevant stored answer.
+A browser-based semantic Q&A chatbot built with Gradio and Sentence Transformers (`all-MiniLM-L6-v2`). At startup, it precomputes normalized embeddings for stored questions, answers, and combined Q&A pairs from `data/qa_dataset.json`, then verifies both question similarity and Q&A alignment before returning an answer so template-similar unrelated questions are rejected.
 
-## How It Works
+## Technologies Used
 
-1. Loads stored question-and-answer pairs from the editable JSON file [`data/qa_dataset.json`](data/qa_dataset.json).
-2. Loads the pretrained Sentence Transformers model (`sentence-transformers/all-MiniLM-L6-v2`).
-3. Precomputes normalized embeddings for all stored questions once at startup.
-4. When a user submits a question in the Gradio chat interface:
-   - Encodes the user question into an embedding.
-   - Computes cosine similarity against all precomputed stored question embeddings.
-   - Identifies the most semantically similar stored question and returns its corresponding answer.
-
-For example, even though the dataset stores `"What is the capital of India?"`, asking `"Which city is India's capital?"` matches it semantically and returns `"The capital of India is New Delhi."`.
+- Python 3.10+
+- Gradio (`gradio>=5.0.0`)
+- Sentence Transformers (`sentence-transformers/all-MiniLM-L6-v2`)
+- PyTorch
+- Python `unittest` and `gradio_client`
 
 ## Project Structure
 
 ```text
-.
-├── app.py                  # Gradio chatbot web interface
-├── chatbot.py              # Sentence Transformers + cosine similarity engine
+Gradio Chatbot/
+├── app.py                  # Gradio ChatInterface web application
+├── chatbot.py              # SemanticChatbot engine with calibrated similarity thresholds
 ├── data/
-│   └── qa_dataset.json     # Editable JSON question-and-answer dataset
+│   └── qa_dataset.json     # Editable JSON dataset of question-and-answer pairs
 ├── tests/
-│   └── test_chatbot.py     # End-to-end semantic matching & Gradio workflow tests
+│   └── test_chatbot.py     # Unit and live Gradio roundtrip tests
 ├── requirements.txt        # Python dependencies
-└── README.md               # Setup and usage instructions
+├── .gitignore
+└── README.md               # Project documentation
 ```
 
-## Setup Instructions
+## Prerequisites
 
-1. **Create and activate a virtual environment** (recommended):
+- Python 3.10 or higher
+- Internet access on the first run to download `sentence-transformers/all-MiniLM-L6-v2` (~90 MB) into the local Hugging Face cache
 
-   **Windows (PowerShell):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+## Installation
 
-   **macOS / Linux:**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+From the repository root:
 
-2. **Install dependencies:**
+```powershell
+cd "Gradio Chatbot"
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+On macOS/Linux, activate the virtual environment with `source .venv/bin/activate`.
 
-   > **Note:** On the first run, Sentence Transformers downloads the `sentence-transformers/all-MiniLM-L6-v2` model weights (~90 MB) and caches them locally.
+## Execution
 
-## Launch the Application
+Launch the Gradio web interface:
 
-Run the exact command below to start the Gradio chatbot:
-
-```bash
+```powershell
 python app.py
 ```
 
-Gradio will print a local URL (typically `http://127.0.0.1:7860`). Open it in your browser to ask multiple questions and view answers in the chat interface.
+Open the local URL printed by Gradio in a browser (default: `http://127.0.0.1:7860`).
 
-## Editing the Q&A Dataset
+To customize the Q&A pairs, edit `data/qa_dataset.json` and restart `python app.py`.
 
-You can add, modify, or remove questions at any time by editing `data/qa_dataset.json`:
+## Expected Output
 
-```json
-[
-  {
-    "question": "What is the capital of India?",
-    "answer": "The capital of India is New Delhi."
-  }
-]
-```
+- Paraphrased questions matching a stored topic (for example, `"Which city is India's capital?"`) return the stored answer along with the matched stored question and cosine similarity score.
+- Both question similarity (`>= 0.58`) and Q&A support similarity (`>= 0.60`) must pass; unrelated questions with similar phrasing (such as `"What is the capital of Japan?"` or `"What is the boiling point of liquid nitrogen?"`) return the fallback message instead of a false match.
 
-Save the file and restart `python app.py` so the updated question embeddings are precomputed.
+## Testing
 
-## Running Tests
+Run the full test suite (dataset loading, embedding precomputation, paraphrased matches, unrelated-question rejection, multi-turn chat, and live Gradio server roundtrip):
 
-Verify the complete question-and-answer workflow (dataset loading, embedding precomputation, paraphrased matching, fallback handling, and Gradio interface):
-
-```bash
+```powershell
 python -m unittest discover -s tests -v
 ```
+
+## Troubleshooting
+
+- **Port 7860 already in use:** Stop any other running Gradio process or set `GRADIO_SERVER_PORT` before running `python app.py`.
+- **Offline startup:** `SemanticChatbot` tries `local_files_only=True` first and falls back to downloading from Hugging Face only if the model is not already cached.

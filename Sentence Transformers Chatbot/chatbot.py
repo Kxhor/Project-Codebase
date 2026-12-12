@@ -36,10 +36,7 @@ class QAChatbot:
         self.questions: list[str] = [item["question"] for item in self.qa_pairs]
         self.answers: list[str] = [item["answer"] for item in self.qa_pairs]
 
-        # Load the lightweight Sentence Transformers model once.
         self.model = SentenceTransformer(self.model_name)
-
-        # Precompute embeddings for all stored questions once at startup.
         self.question_embeddings = self.model.encode(
             self.questions,
             convert_to_tensor=True,
@@ -90,17 +87,12 @@ class QAChatbot:
                 "is_confident": False,
             }
 
-        # Encode only the incoming user question.
         user_embedding = self.model.encode(
             cleaned_question,
             convert_to_tensor=True,
             show_progress_bar=False,
         )
-
-        # Compute cosine similarity against all precomputed stored embeddings.
         cosine_scores = util.cos_sim(user_embedding, self.question_embeddings)[0]
-
-        # Identify the highest similarity score and its index.
         best_index = int(cosine_scores.argmax().item())
         best_score = float(cosine_scores[best_index].item())
         is_confident = best_score >= self.similarity_threshold
@@ -123,9 +115,7 @@ class QAChatbot:
 
 def run_cli() -> None:
     """Run an interactive terminal loop for continuous Q&A."""
-    print("=" * 60)
-    print(" Question Answering Chatbot Using Sentence Transformers")
-    print("=" * 60)
+    print("Question Answering Chatbot Using Sentence Transformers")
     print(f"Loading model '{DEFAULT_MODEL_NAME}' and precomputing embeddings...")
 
     try:

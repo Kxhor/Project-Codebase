@@ -134,10 +134,8 @@ def draw_detections(
         color = CLASS_COLORS.get(class_name, (0, 220, 0))
         label = f"{class_name.capitalize()} {confidence:.2f}"
 
-        # Bounding box
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
 
-        # Label background and text positioned cleanly next to the box
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 0.6
         thickness = 2
