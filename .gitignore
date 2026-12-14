@@ -17,6 +17,8 @@ dist/
 build/
 .eggs/
 .pytest_cache/
+.pytest_tmp/
+.crewai_local/
 .mypy_cache/
 .ruff_cache/
 .tox/
@@ -44,12 +46,14 @@ hf_cache/
 *.h5
 models/*.task
 
-# Shared MovieLens SQLite database and raw dataset archives
+# Shared databases and raw dataset archives
 shared_data/movielens.db
+shared_data/air_quality.db
 shared_data/ml-25m.zip
 shared_data/ml-25m/
 shared_data/*.zip
 shared_data/*.csv
+*.parquet
 *.db
 *.db-shm
 *.db-wal

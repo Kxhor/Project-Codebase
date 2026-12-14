@@ -1,0 +1,7 @@
+crewai>=1.0.0,<2.0.0
+litellm>=1.70.0
+fastmcp>=2.0.0
+mcp>=1.0.0
+requests>=2.31.0
+pyarrow>=17.0.0
+pytest>=8.0.0
